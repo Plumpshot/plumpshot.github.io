@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Plumpshot</title>
+<meta name="theme-color" content="#2f8df5">
+<link rel="preload" as="image" href="../img/top-1k.webp" fetchpriority="high">
+<link rel="preload" as="image" href="logo.webp" fetchpriority="high">
+<link rel="preload" as="image" href="runner.webp" fetchpriority="high">
+<link rel="preload" as="image" href="orb.webp" fetchpriority="high">
+
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #2f8df5; touch-action: none; overscroll-behavior: none; }
+canvas { display: block; outline: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* Start screen. Everything moves with transform and opacity only, so it keeps running while the game is being built. */
+#cover { --u: min(.078125vw, .1388889vh); --p: 0; --t: .4s; position: fixed; inset: 0; overflow: hidden; color: #fff; background: url(data:image/webp;base64,UklGRpIBAABXRUJQVlA4IIYBAABQCACdASobAA8APm00k0akIyGhMAgAgA2JbACdMoLUC7AfoBpVXUAc9N7DX7Y/qT7QBgAplHji+hBwDHxKhxkiDNs/eDR57zneSAAA9r22MBC/Y6Sx6/1kTuoaua9Vk6FSDOBepQSsz6g+PJUTmEnqTayC2fhkrqOfk824Ef3yeIWMifUuCXK3G7+ePm+FX822M3cVTUKdtZvtBkblq3Mx+NAz52bH8ejpe9+YUDbuvhfzGNVnf/GFJ7JPxbOlSO4A/OPCwS0UR2HFm/4imUcuDfmE98pN55Ci774b7u8vLBuIB/8ps3AVv7u8z3EXzMsA9pF8nxGl6w2iU30GI+rj8fcFlD61TjB2xCS2BGAd2+irOTa0wS8C1xDo1eq5UoiNbRh39AAf4nZtR5b0ljqjYbzBo8+yBtxy9MmP3IzJ/OvfNpVwKf+KAHSK+gLefdh3mLD49k4Rmmh7w8l8IH4Ux5V8djEArCQmktNO6XN0Mx4TJWN/nq5qfEtsfFuJ+IaVj+NeAAA=) center / cover, linear-gradient(#2f7fe8, #8fd0ff 52%, #6cc04a 60%, #4d9a36); font: 700 max(15px, calc(var(--u) * 21))/1.35 "Trebuchet MS", "Segoe UI", system-ui, sans-serif; text-shadow: 0 2px 0 #14163a, 0 0 8px #14163acc; transition: opacity .5s, transform .5s; user-select: none; -webkit-user-select: none; }
+#cover.gone { opacity: 0; transform: scale(1.12); pointer-events: none; }
+#cover > * { position: absolute; }
+#art { inset: -3%; width: 106%; height: 106%; object-fit: cover; object-position: 50% 45%; opacity: 0; transition: opacity .35s; animation: fly 13s ease-in-out infinite alternate; }
+#art.in { opacity: 1; }
+@keyframes fly { from { transform: scale(1) translate(-.6%, .4%); } to { transform: scale(1.075) translate(.8%, -.6%); } }
+#rays { left: 50%; top: 14%; width: 120vmax; height: 120vmax; margin: -60vmax; background: repeating-conic-gradient(#fff2 0 7deg, #fff0 11deg 19deg, #fff2 24deg); -webkit-mask: radial-gradient(#000, #0000 58%); mask: radial-gradient(#000, #0000 58%); animation: turn 70s linear infinite; }
+@keyframes turn { to { transform: rotate(1turn); } }
+#dusk { inset: auto 0 0; height: 46%; background: linear-gradient(#110c3000, #110c30cc); }
+#logo { left: 0; right: 0; top: calc(var(--u) * 16); display: flex; justify-content: center; }
+#logo i { width: calc(var(--w) * var(--u) * 1.12); height: calc(var(--u) * 168); position: relative; animation: drop .55s calc(var(--k) * .05s + .1s) cubic-bezier(.3, 1.7, .5, 1) backwards; }
+#logo i::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: calc(var(--u) * 129.9); margin-left: calc(var(--u) * -64.95); background: url(logo.webp) calc(var(--k) * 12.5%) 0 / 900% 100%; animation: hop 2.9s calc(var(--k) * .2s + 1s) infinite; }
+@keyframes drop { from { transform: translateY(-140%) rotate(-14deg); opacity: 0; } }
+@keyframes hop { 0%, 24%, 100% { transform: none; } 12% { transform: translateY(-9%); } }
+#air { inset: 0; }
+#air b { position: absolute; left: var(--x); top: -6%; width: calc(var(--s) * var(--u)); height: calc(var(--s) * var(--u) * .62); border-radius: 80% 12% 80% 12%; background: var(--c); animation: fall var(--d) calc(var(--d) * var(--o) * -1) linear infinite; }
+@keyframes fall { to { transform: translate(17vw, 116vh) rotate(var(--r)) rotateX(var(--r)); } }
+#air u { position: absolute; left: var(--x); top: var(--y); width: calc(var(--s) * var(--u)); height: calc(var(--s) * var(--u)); background: url(orb.webp) 0 0 / 100% 100%; animation: bob var(--d) ease-in-out infinite alternate; }
+@keyframes bob { from { transform: translateY(-12%) rotate(-8deg); } to { transform: translateY(12%) rotate(8deg); } }
+#run { left: calc(var(--u) * 110); right: calc(var(--u) * 160); bottom: calc(var(--u) * 88); height: calc(var(--u) * 26); }
+#run > * { position: absolute; inset: 0; }
+#run .fill, #run .who, #run .grow { transition: transform var(--t) var(--e, cubic-bezier(.2, .55, .35, 1)); }
+#run .bar { overflow: hidden; border-radius: 99px; background: #14123a; box-shadow: 0 0 0 calc(var(--u) * 4) #fff, 0 0 0 calc(var(--u) * 8) #14123a, 0 calc(var(--u) * 14) calc(var(--u) * 22) #0007; }
+#run .fill { position: absolute; inset: 0; border-radius: 99px; background: linear-gradient(#fff4a8 0 14%, #ffc933 36% 70%, #f0a516); transform: translateX(calc((var(--p) - 1) * 100%)); overflow: hidden; }
+#run .fill::after { content: ""; position: absolute; inset: 0 calc(var(--u) * -48) 0 0; background: repeating-linear-gradient(115deg, #fff5 0 calc(var(--u) * 16), #fff0 calc(var(--u) * 16.5) calc(var(--u) * 32)); animation: stripes .9s linear infinite; }
+@keyframes stripes { from { transform: translateX(calc(var(--u) * -35.31)); } }
+#run s { position: absolute; left: calc((var(--k) + .5) * 100% / 12); bottom: calc(var(--u) * 42); width: calc(var(--u) * 38); height: calc(var(--u) * 38); margin-left: calc(var(--u) * -19); }
+#run s::before { content: ""; position: absolute; inset: 0; background: url(orb.webp) 0 0 / 100% 100%; animation: bob 1.3s calc(var(--k) * -.31s) ease-in-out infinite alternate; }
+#run .door { left: 100%; right: auto; inset-block: auto calc(var(--u) * -4); margin-left: calc(var(--u) * 14); width: calc(var(--u) * 84); height: calc(var(--u) * 148); border-radius: 50%; overflow: hidden; background: #4a35c9; border: calc(var(--u) * 6) solid #fff; box-sizing: border-box; box-shadow: 0 0 calc(var(--u) * 40) calc(var(--u) * 10) #7fe0ffaa; animation: pulse .9s ease-in-out infinite alternate; }
+#run .door::before { content: ""; position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 190); height: calc(var(--u) * 190); margin: calc(var(--u) * -95); background: radial-gradient(#1b0f5e 14%, #1b0f5e00 46%), repeating-conic-gradient(#7fe0ff 0 14deg, #6a4df0 40deg 62deg, #3a23b8 78deg, #7fe0ff 90deg); animation: turn 2.4s linear infinite; }
+@keyframes pulse { to { transform: scale(1.07, 1.04); } }
+#run .who { transform: translateX(calc(var(--p) * 100%)); }
+#run .grow { position: absolute; left: calc(var(--u) * -88); bottom: calc(var(--u) * -4); width: calc(var(--u) * 176); height: calc(var(--u) * 176); overflow: hidden; transform-origin: 50% 90%; transform: scale(calc(.72 + var(--p) * .4)); }
+#run .who { opacity: 0; }
+#run.here .who { opacity: 1; }
+#run .legs { width: 1200%; height: 100%; background: url(runner.webp) 0 0 / 100% 100%; animation: run .5s steps(12) infinite; }
+@keyframes run { to { transform: translateX(-100%); } }
+#note, #tip { left: 0; right: 0; text-align: center; padding: 0 4%; }
+#note { bottom: calc(var(--u) * 40); color: #ffe07a; font-size: 1.15em; font-variant-numeric: tabular-nums; }
+#tip { bottom: calc(var(--u) * 14); font-size: .86em; }
+#cover.bad #run, #cover.bad #tip { display: none; }
+#cover.bad #note { bottom: 16%; font-size: 1.4em; }
+@media (prefers-reduced-motion: reduce) { #art, #rays, #air *, #logo i, #logo i::before { animation: none; } #air b { display: none; } }
+#turn { display: none; position: fixed; inset: 0; place-content: center; text-align: center; color: #fff; background: #1c2150; font: 700 1.4rem/1.4 "Trebuchet MS", system-ui, sans-serif; }
+@media (pointer: coarse) and (orientation: portrait) { #turn { display: grid; } }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Your browser cannot show this game.</canvas>
+<div id="cover">
+<img id="art" src="../img/top-1k.webp" alt="" draggable="false">
+<div id="rays"></div>
+<div id="air"></div>
+<div id="dusk"></div>
+<div id="logo" role="img" aria-label="Plumpshot"><i style="--k:0;--w:42"></i><i style="--k:1;--w:45"></i><i style="--k:2;--w:69"></i><i style="--k:3;--w:98"></i><i style="--k:4;--w:77"></i><i style="--k:5;--w:51"></i><i style="--k:6;--w:58"></i><i style="--k:7;--w:53"></i><i style="--k:8;--w:34"></i></div>
+<div id="run"><div class="bar"><div class="fill"></div></div><div class="orbs"><s style="--k:0"></s><s style="--k:1"></s><s style="--k:2"></s><s style="--k:3"></s><s style="--k:4"></s><s style="--k:5"></s><s style="--k:6"></s><s style="--k:7"></s><s style="--k:8"></s><s style="--k:9"></s><s style="--k:10"></s><s style="--k:11"></s></div><div class="door"></div><div class="who"><div class="grow"><div class="legs"></div></div></div></div>
+<div id="note" role="status">Loading</div>
+<div id="tip"></div>
+</div>
+<script>
+// The start screen: petals, orbs and a tip. It is up before the game itself is loaded.
+{
+  const art = document.getElementById("art"), run = document.getElementById("run"), net = navigator.connection;
+  const load = name => { const picture = new Image(); picture.fetchPriority = "high"; picture.src = name; return picture.decode().then(() => name); };
+  // On the webpage the sharp picture is there already, behind the button that was pressed
+  let had = "";
+  try { if (parent !== window) had = parent.document.querySelector("#top picture img")?.currentSrc || ""; } catch {}
+  if (had) art.src = had;
+  const first = art.decode().catch(() => {}).then(() => art.classList.add("in"));
+  const player = Promise.all([load("runner.webp"), load("orb.webp")]).then(() => run.classList.add("here"));
+  // The small picture is there at once. A sharp one follows and takes its place: 4K on big screens, 2.5K on Full HD
+  // (looks the same there and loads 0.8 seconds faster on a slow laptop) and on phones.
+  const need = Math.max(innerWidth, innerHeight * 16 / 9) * 1.15 * devicePixelRatio;
+  const sharp = !had && need > 1400 && !net?.saveData && !/2g|3g/.test(net?.effectiveType)
+    ? first.then(() => performance.now() > 3500 ? Promise.reject() : load(need > 2600 && !matchMedia("(pointer: coarse)").matches ? "../img/top-4k.webp" : "../img/top-2k.webp")).then(name => art.src = name) : first;
+  // All of this is small. The big files of the game wait for it (5 seconds at most), or they would take all the internet.
+  window.pictures = Promise.race([Promise.allSettled([first, player, sharp]), new Promise(done => setTimeout(done, 5000))]);
+  const air = document.getElementById("air"), colors = ["#ffd9ec", "#fff6c9", "#bdf08a", "#ffb3d2", "#ffffff"];
+  for (let k = 0; k < 24; k++) {
+    const near = Math.random() ** 2, leaf = document.createElement("b");
+    leaf.style.cssText = `--x:${Math.random() * 112 - 16}%;--s:${9 + near * 22};--c:${colors[k % 5]};--d:${11 - near * 5.5 + Math.random() * 2}s;--o:${Math.random()};--r:${(Math.random() < .5 ? -1 : 1) * (400 + Math.random() * 500)}deg`;
+    air.append(leaf);
+  }
+  for (const [x, y, s, d] of [[33, 27, 46, 1.9], [66, 25, 38, 2.3], [4, 55, 54, 2.1], [79.5, 40, 34, 1.7], [93, 24, 44, 2.6]]) {
+    const orb = document.createElement("u");
+    orb.style.cssText = `--x:${x}%;--y:${y}%;--s:${s};--d:${d}s`;
+    air.append(orb);
+  }
+  const tips = ["Your ammo is your size: collect orbs to grow!", "Every shot makes you a little smaller.", "Tiny? Hide in a purple tunnel and grab the orb inside.", "The biggest orb is always in the middle, up high.", "Land on someone's head to stomp them.", "Press your name to see your level gifts.", "The guns on the pads change every 25 seconds.", "Huge hits twice as hard, but everyone can see you."];
+  const tip = document.getElementById("tip");
+  let at = Math.floor(Math.random() * tips.length);
+  const next = () => tip.textContent = "Tip: " + tips[at++ % tips.length];
+  next();
+  const change = setInterval(() => tip.isConnected ? next() : clearInterval(change), 4000);
+}
+</script>
+<div id="turn">Turn your phone sideways to play</div>
+<div id="safe" style="position:fixed;visibility:hidden;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)"></div>
+<script>
+// No music from a phone in the pocket: the sound sleeps while the page is hidden
+{
+  const sounds = [];
+  window.AudioContext = class extends (window.AudioContext || window.webkitAudioContext) {
+    constructor(...options) { super(...options); sounds.push(this); }
+  };
+  window.gameSounds = sounds;
+  document.addEventListener("visibilitychange", () => sounds.forEach(sound => (document.hidden ? sound.suspend() : sound.resume()).catch(() => {})));
+}
+// Sounds and music. The engine's own web sound builds a dozen parts for every single shot, which cost 1.6 ms each time.
+// The game (scripts/sfx.gd) hands its sounds over once and then only says what to play, how loud and from which side.
+{
+  let sound = null, song = null;
+  const list = new Map(), groups = {};
+  const STEPS = Array.from({ length: 16 }, (_, s) => [0.75, -0.75, 2.5, -2.5, 4.5, -4.5, 7, -7].map(part => { const v = part * Math.round((s + 1) ** 2.75); return Math.sign(v) * Math.round(Math.abs(v)); }));
+  const wake = () => { if (sound?.state === "suspended" && !document.hidden) sound.resume().catch(() => {}); };
+  for (const kind of ["pointerdown", "pointerup", "touchend", "keydown"]) addEventListener(kind, wake, true);
+  window.pageSound = {
+    open() {
+      sound = new AudioContext({ latencyHint: "interactive" });
+      for (const name of ["Music", "Sfx"]) { groups[name] = new GainNode(sound); groups[name].connect(sound.destination); }
+    },
+    add(name, text) { // unpacks the "Quite OK Audio" format, see qoaformat.org
+      const data = Uint8Array.from(atob(text), letter => letter.charCodeAt(0)), view = new DataView(data.buffer);
+      const ways = data[8], total = view.getUint32(4), made = sound.createBuffer(ways, Math.max(1, total), view.getUint32(8) & 0xffffff);
+      const out = Array.from({ length: ways }, (_, c) => made.getChannelData(c)), past = new Int32Array(4 * ways), weight = new Int32Array(4 * ways);
+      let at = 8, done = 0;
+      while (done < total) {
+        const count = view.getUint16(at + 4);
+        at += 8;
+        for (let c = 0; c < ways; c++) for (const box of [past, weight]) for (let k = 0; k < 4; k++, at += 2) box[c * 4 + k] = view.getInt16(at);
+        for (let first = 0; first < count; first += 20) for (let c = 0; c < ways; c++, at += 8) {
+          let high = view.getUint32(at), low = view.getUint32(at + 4);
+          const steps = STEPS[high >>> 28], o = c * 4, end = Math.min(20, count - first);
+          for (let k = 0; k < end; k++) {
+            high = high << (k ? 3 : 4) | low >>> (k ? 29 : 28);
+            low <<= k ? 3 : 4;
+            const more = steps[high >>> 29];
+            const now = Math.max(-32768, Math.min(32767, (past[o] * weight[o] + past[o + 1] * weight[o + 1] + past[o + 2] * weight[o + 2] + past[o + 3] * weight[o + 3] >> 13) + more));
+            for (let j = o; j < o + 4; j++) weight[j] += past[j] < 0 ? -(more >> 4) : more >> 4;
+            past[o] = past[o + 1]; past[o + 1] = past[o + 2]; past[o + 2] = past[o + 3]; past[o + 3] = now;
+            out[c][done + first + k] = now / 32768;
+          }
+        }
+        done += count;
+      }
+      list.set(name, made);
+    },
+    play(name, pitch, loud, side) {
+      if (sound.state !== "running") return;
+      const from = new AudioBufferSourceNode(sound, { buffer: list.get(name), playbackRate: pitch }), gain = new GainNode(sound, { gain: loud });
+      if (side) from.connect(new StereoPannerNode(sound, { pan: side })).connect(gain); else from.connect(gain);
+      gain.connect(groups.Sfx);
+      from.start();
+    },
+    music(name, loud) {
+      song = new AudioBufferSourceNode(sound, { buffer: list.get(name), loop: true });
+      song.connect(new GainNode(sound, { gain: loud })).connect(groups.Music);
+      song.start();
+    },
+    tempo(pitch) { if (song) song.playbackRate.value = pitch; },
+    volume(name, loud) { if (groups[name]) groups[name].gain.value = loud; },
+  };
+}
+// The camera cut-out of a phone, as a part of the screen width. The game keeps its buttons away from it.
+window.notch = () => { const s = getComputedStyle(document.getElementById("safe")); return Math.max(parseFloat(s.paddingLeft) || 0, parseFloat(s.paddingRight) || 0) / Math.max(1, innerWidth); };
+// Weak computers cannot fill a big screen 60 times a second. The game draws a smaller picture and the browser stretches it.
+{
+  const real = Object.getOwnPropertyDescriptor(window, "devicePixelRatio").get;
+  window.pictureHeight = 720;
+  Object.defineProperty(window, "devicePixelRatio", { configurable: true, get: () => Math.min(real.call(window), window.pictureHeight / Math.max(1, Math.min(innerWidth, innerHeight))) });
+}
+// Once per picture the engine asks the graphics chip "is this switched on?" (getParameter) and stood still until the chip
+// had finished everything: a quarter of the whole time. isEnabled knows the same answer without waiting.
+{
+  const gl = WebGL2RenderingContext.prototype, ask = gl.getParameter, switches = new Set([gl.SCISSOR_TEST, gl.BLEND, gl.CULL_FACE, gl.DEPTH_TEST, gl.STENCIL_TEST]);
+  gl.getParameter = function (what) { return switches.has(what) ? this.isEnabled(what) : ask.call(this, what); };
+}
+// The engine paints into a stand-in for the page, copies that onto the page, and the browser keeps one more copy.
+// Here it paints straight onto the page: the first framebuffer it makes is the stand-in.
+{
+  const gl = WebGL2RenderingContext.prototype, make = gl.createFramebuffer, bind = gl.bindFramebuffer, copy = gl.blitFramebuffer;
+  const open = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (kind, wishes) {
+    return open.call(this, kind, kind === "webgl2" ? { ...wishes, preserveDrawingBuffer: false, antialias: false, powerPreference: "high-performance" } : wishes);
+  };
+  let standIn = null, ready = false, from = null, to = null;
+  gl.createFramebuffer = function () { const made = make.call(this); standIn ??= made; return made; };
+  gl.bindFramebuffer = function (target, buffer) {
+    if (buffer === null) ready = true; // the stand-in is complete
+    if (ready && buffer === standIn) buffer = null;
+    if (target !== gl.DRAW_FRAMEBUFFER) from = buffer;
+    if (target !== gl.READ_FRAMEBUFFER) to = buffer;
+    bind.call(this, target, buffer);
+  };
+  gl.blitFramebuffer = function (...area) { if (from || to) copy.apply(this, area); }; // from the page to the page: nothing to do
+}
+// The game has only sunlight, but the engine also prepares every shader for lamps and spotlights.
+// Browsers on Windows need over 3 seconds for each of those, so that unused part is switched off here.
+// Remove this if the game ever gets an OmniLight3D, SpotLight3D or AreaLight3D.
+// It also prepares a general version of every surface that is only drawn with baked light (LightmapGI), which the
+// game does not have. An empty shader takes their place. Remove that part if the game ever gets baked light.
+{
+  const gl = WebGL2RenderingContext.prototype, original = gl.shaderSource;
+  // Without a picture the engine would hang the whole page, so then its frames stop
+  let context = null;
+  const frame = window.requestAnimationFrame;
+  window.requestAnimationFrame = run => frame.call(window, time => { if (!context?.isContextLost()) run(time); });
+  gl.shaderSource = function (shader, source) {
+    context = this;
+    if (source.includes("DISABLE_LIGHT_OMNI") && source.startsWith("#version")) {
+      if (!/#define DISABLE_LIGHTMAP\b/.test(source)) {
+        const vertex = this.getShaderParameter(shader, this.SHADER_TYPE) === this.VERTEX_SHADER;
+        return original.call(this, shader, "#version 300 es\n// never drawn\n" + (vertex ? "void main() { gl_Position = vec4(0.0); }" : "precision mediump float; out vec4 c; void main() { c = vec4(0.0); }"));
+      }
+      const cut = source.indexOf("\n") + 1;
+      const extra = ["DISABLE_LIGHT_OMNI", "DISABLE_LIGHT_SPOT", "DISABLE_LIGHT_AREA"].filter(name => !new RegExp("#define " + name + "\\b").test(source));
+      source = source.slice(0, cut) + extra.map(name => "#define " + name + "\n").join("") + source.slice(cut);
+    }
+    return original.call(this, shader, source);
+  };
+}
+</script>
+<script>
+// The engine file comes packed and is unpacked while it loads
+{
+  const load = window.fetch;
+  window.fetch = async (file, options) => {
+    if (!/index\.wasm$/.test(file?.url ?? file)) return load(file, options);
+    const packed = await load("index.wasm.bin", options);
+    if (!packed.ok) return packed;
+    return new Response(packed.body.pipeThrough(new DecompressionStream("gzip")), { headers: { "Content-Type": "application/wasm" } });
+  };
+}
+</script>
+<script src="index.js"></script>
+<script>
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":13743548,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+config.args = ["--audio-driver", "Dummy", ...(config.args ?? [])]; // pageSound plays the sounds
+const cover = document.getElementById("cover"), note = document.getElementById("note");
+const fail = text => { note.textContent = text; cover.className = "bad"; };
+// Moves the runner to this part of the way. A long time keeps it moving while the page itself is busy.
+const SOFT = [.2, .55, .35, 1], LONG = [.12, .62, .12, 1];
+const orbs = [...document.querySelectorAll("#run s")].map((orb, k, all) => ({ orb, at: (k + .5) / all.length - .045 }));
+let was = 0;
+// How much of the time is over when this much of the way is done
+const when = (way, [x1, y1, x2, y2]) => {
+  const at = (a, b, s) => 3 * (1 - s) ** 2 * s * a + 3 * (1 - s) * s * s * b + s ** 3;
+  let low = 0, high = 1;
+  for (let k = 0; k < 20; k++) { const s = (low + high) / 2; if (at(y1, y2, s) < way) low = s; else high = s; }
+  return at(x1, x2, low);
+};
+const go = (part, seconds, curve = SOFT) => {
+  cover.style.setProperty("--e", `cubic-bezier(${curve})`);
+  cover.style.setProperty("--t", seconds + "s");
+  cover.style.setProperty("--p", part);
+  // Each orb pops when the runner gets there. All is planned now, because the page has no time for it later.
+  while (orbs.length && orbs[0].at <= part) {
+    const { orb, at } = orbs.shift();
+    orb.animate([{ transform: "scale(1)" }, { transform: "scale(1.45)", opacity: 1, offset: .45 }, { transform: "scale(0)", opacity: 0 }],
+      { delay: at <= was ? 0 : 1000 * seconds * when((at - was) / (part - was), curve), duration: 240, easing: "ease-out", fill: "forwards" });
+  }
+  was = part;
+};
+// Slow internet or a slow phone: say so, so nobody thinks that the game is broken
+let heard = performance.now(), begun = 0, usual = 0;
+try { usual = Math.min(60, +localStorage.getItem("plumpshot-start") || 0); } catch {}
+// Slow internet: tell how long it still takes
+let opened = 0;
+const left = part => {
+  opened ||= performance.now();
+  const gone = (performance.now() - opened) / 1000, rest = gone / part * (1 - part);
+  if (gone < 5 || part < .02 || rest < 12) return "";
+  return rest < 75 ? `, about ${Math.ceil(rest / 10) * 10} seconds left` : `, about ${Math.max(2, Math.round(rest / 60))} minutes left`;
+};
+const patience = setInterval(() => {
+  if (cover.className) return clearInterval(patience);
+  const quiet = performance.now() - heard;
+  if (!begun && quiet > 6000) note.textContent = navigator.onLine === false ? "No internet right now, waiting for it" : "Slow internet, still loading";
+  if (begun && performance.now() - begun > 15000) note.textContent = "Almost there, the first time takes a bit longer";
+}, 1000);
+// A weak or overloaded graphics chip can drop the picture. Tell the player what to do instead of freezing.
+document.getElementById("canvas").addEventListener("webglcontextlost", event => {
+  event.stopImmediatePropagation(); // the engine would open a pop-up box
+  document.exitPointerLock?.();
+  cover.style.cursor = "pointer";
+  cover.onclick = () => location.reload();
+  document.body.append(cover);
+  fail("The picture was lost. Click here to load the game again.");
+});
+const missing = Engine.getMissingFeatures({ threads: false });
+if (missing.length || !window.DecompressionStream) {
+  fail("This browser is too old for the game. Please update it, or try Chrome.");
+} else {
+  window.pictures.then(() => new Engine(config).startGame({
+    onProgress(done, total) {
+      const part = Math.min(1, total > 0 ? done / total : done / 4.12e7); // hosts that pack the files do not tell the size
+      heard = performance.now();
+      if (begun) return;
+      if (part < 1) {
+        go(.02 + part * .63, .4);
+        note.textContent = "Loading " + Math.floor(part * 100) + " %" + left(part);
+        return;
+      }
+      // Starting takes 3 seconds on a fast computer and 20 on a slow phone. The bar goes at the speed of the last visit,
+      // and it never stands still: the rest of the way it only gets slower and slower.
+      begun = heard || 1;
+      note.textContent = "Getting everything ready";
+      go(.97, Math.max(8, (usual || 7) * 3.2), LONG);
+    },
+  })).then(() => {
+    if (begun) try { localStorage.setItem("plumpshot-start", ((performance.now() - begun) / 1000).toFixed(1)); } catch {}
+    go(1, .3);
+    setTimeout(() => cover.classList.add("gone"), 220);
+    setTimeout(() => { if (!cover.classList.contains("bad")) cover.remove(); }, 900);
+  }, error => { console.error(error); fail("The game could not start. Reload the page to try again."); });
+}
+// Phones: the first tap makes the game fill the screen sideways, where the browser allows it
+if (matchMedia("(pointer: coarse)").matches) {
+  const fill = async () => {
+    try { await document.documentElement.requestFullscreen(); await screen.orientation.lock("landscape"); } catch {}
+  };
+  addEventListener("pointerup", fill, { once: true });
+  // Coming back from another app ends that, so the next tap does it again
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !document.fullscreenElement) addEventListener("pointerup", fill, { once: true });
+  });
+}
+</script>
+</body>
+</html>
+

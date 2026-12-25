@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plumpshot – Play Free Online | Cartoon Arena Shooter</title>
+<meta name="description" content="Play Plumpshot free in your browser, on a computer or a phone. Every shot makes you smaller, every orb makes you bigger. 14 maps, 5 guns, 6 abilities, no download.">
+<link rel="canonical" href="https://plumpshot.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plumpshot">
+<meta property="og:title" content="Plumpshot – Play Free Online">
+<meta property="og:description" content="Every shot makes you smaller. Every orb makes you bigger. Play free in your browser.">
+<meta property="og:url" content="https://plumpshot.github.io/">
+<meta property="og:image" content="https://plumpshot.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Plumpshot players with crowns, helmets and toy guns in the Star Carnival">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#110c30">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" as="font" type="font/woff2" href="font/open-sans.woff2" crossorigin>
+<link rel="preload" as="image" href="play/logo.webp">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"Plumpshot","url":"https://plumpshot.github.io/"},
+{"@type":["VideoGame","WebApplication"],"name":"Plumpshot","url":"https://plumpshot.github.io/","description":"A free cartoon arena shooter where your ammo is your body size.","image":"https://plumpshot.github.io/img/share.jpg","screenshot":"https://plumpshot.github.io/img/map10.jpg","genre":["Shooter","Arcade"],"playMode":"SinglePlayer","gamePlatform":["Web browser","Mobile web"],"applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"en","sameAs":"https://plumpshot.itch.io/plumpshot","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+]}
+</script>
+<style>
+@font-face { font-family: "Open Sans"; src: url(font/open-sans.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root {
+  --text: #fff; --soft: #d5cdff; --night: #1b1445; --dusk: #271c62; --deep: #110c30; --dark: #1c1238;
+  --blue: #2468d8; --orange: #c74f12; --red: #d2345a; --purple: #7a45e6; --sun: #ffc22b;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 600 1.0625rem/1.5 "Open Sans", "Segoe UI", system-ui, sans-serif; color: var(--text); background: var(--night); -webkit-text-size-adjust: 100%; }
+h2, h3, .big { -webkit-text-stroke: .045em currentColor; line-height: 1.12; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 4vw, 2.6rem); margin-bottom: .55em; color: var(--sun); }
+h3 { font-size: 1.25rem; }
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 4px solid #fff; outline-offset: 4px; border-radius: 8px; }
+.wide { width: min(1160px, 100% - 40px); margin-inline: auto; }
+section { padding-block: clamp(44px, 7vw, 84px); }
+
+/* The top: the picture, the name and the button. The game opens in the same place. */
+#top { --u: min(.078125vw, .1388889vh); position: relative; height: min(100vh, 62vw); height: min(100svh, 62vw); min-height: 340px; overflow: hidden; color: #fff; background: #6b3f7c; }
+#top picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+#top::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#110c3066, #110c3000 28%, #110c3000 62%, #110c3080); }
+#top > :is(h1, .start) { position: absolute; z-index: 1; left: 0; right: 0; display: flex; justify-content: center; }
+#top iframe { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; border: 0; background: var(--deep); }
+h1 { top: calc(var(--u) * 16); font-size: 0; }
+h1 i { width: calc(var(--w) * var(--u) * 1.12); height: calc(var(--u) * 168); position: relative; }
+h1 i::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: calc(var(--u) * 129.9); margin-left: calc(var(--u) * -64.95); background: url(play/logo.webp) calc(var(--k) * 12.5%) 0 / 900% 100%; animation: hop 2.9s calc(var(--k) * .2s + .6s) infinite; }
+@keyframes hop { 0%, 14%, 100% { transform: none; } 7% { transform: translateY(-9%); } }
+.start { bottom: calc(var(--u) * 56); }
+#play { display: flex; align-items: center; justify-content: center; position: relative; width: calc(var(--u) * 470); height: calc(var(--u) * 118); margin-left: calc(var(--u) * 40); padding-left: calc(var(--u) * 106); border-radius: 99em; color: #fff; font-size: calc(var(--u) * 52); text-decoration: none; white-space: nowrap; transition: transform .13s cubic-bezier(.3, 1.6, .5, 1); background: repeating-linear-gradient(115deg, #fff2 0 calc(var(--u) * 26), #fff0 calc(var(--u) * 26) calc(var(--u) * 58)), linear-gradient(#f4606a, #e2374f 48%, #cf2743); box-shadow: inset 0 calc(var(--u) * 5) #ffaeb0, 0 calc(var(--u) * 12) #8f1530, 0 calc(var(--u) * 12) 0 calc(var(--u) * 7) var(--deep), 0 0 0 calc(var(--u) * 7) var(--deep), 0 calc(var(--u) * 32) calc(var(--u) * 32) #0008; }
+#play:hover { transform: scale(1.05); }
+#play:active { transform: translateY(calc(var(--u) * 8)); }
+#play:focus-visible { outline: calc(var(--u) * 6) solid #fff; outline-offset: calc(var(--u) * 14); border-radius: 99em; }
+#play em { position: absolute; left: calc(var(--u) * 48); top: 46%; animation: turn 5s linear infinite; }
+#play em s { position: absolute; width: calc(var(--u) * 42); height: calc(var(--u) * 42); margin: calc(var(--u) * -21); transform: rotate(calc(var(--k) * 120deg)) translateY(calc(var(--u) * -96)); }
+#play em s::before { content: ""; position: absolute; inset: 0; background: url(play/orb.webp) 0 0 / 100% 100%; animation: turn 5s linear infinite reverse; }
+#play i { position: absolute; left: calc(var(--u) * -46); top: 46%; width: calc(var(--u) * 188); height: calc(var(--u) * 176); margin-top: calc(var(--u) * -88); background: url(img/gun.webp) 50% 50% / contain no-repeat; animation: kick 1.6s infinite; }
+@keyframes kick { 0%, 20%, 100% { transform: none; } 6% { transform: translateX(-9%) rotate(-7deg); } }
+@keyframes turn { to { rotate: 360deg; } }
+
+/* Under the picture hangs the edge of a circus tent */
+.facts { position: relative; background: var(--deep); }
+.facts::before { content: ""; display: block; height: 22px; background: radial-gradient(circle at 50% 0, #e2374f 21px, #0000 22px) 0 0 / 88px 22px, radial-gradient(circle at 50% 0, #fff 21px, #0000 22px) 44px 0 / 88px 22px; }
+.facts .wide { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 28px; padding-block: 12px 16px; }
+.facts button { font: inherit; color: var(--dark); background: var(--sun); border: 0; border-radius: 99em; padding: 8px 20px; min-height: 44px; cursor: pointer; }
+.facts button:hover { background: #ffd467; }
+
+/* Tiny, medium, huge: every text stands under its player */
+.lead { max-width: 58ch; font-size: 1.1875rem; margin-bottom: 26px; }
+.sizes img { width: 100%; height: auto; border-radius: 26px; }
+.sizes figcaption { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 18px; text-align: center; }
+.sizes figcaption p { max-width: 27ch; margin: .3em auto 0; }
+
+.modes { background: var(--dusk); }
+.modes ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.modes li { color: #fff; border-radius: 20px; padding: 22px 16px 26px; text-align: center; box-shadow: inset 0 -8px #0003; }
+.modes h3 { font-size: 1.75rem; margin-bottom: .2em; }
+
+.maps ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 22px 18px; }
+.maps ul + h3 { margin-top: 52px; }
+.maps .wide > h3 { font-size: 1.375rem; margin-bottom: .75em; }
+.maps li { grid-column: span 2; }
+.maps li.huge { grid-column: span 5; }
+.maps img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; margin-bottom: .5em; }
+.maps .huge { font-size: 1.25rem; }
+
+.kit { background: var(--deep); }
+.kit .wide { display: grid; grid-template-columns: 5fr 6fr; gap: 48px clamp(32px, 6vw, 88px); }
+.kit ul { list-style: none; padding: 0; display: grid; gap: 14px; }
+.kit li { display: grid; grid-template-columns: 76px 1fr; gap: 18px; align-items: center; }
+.kit li img { width: 76px; height: 76px; }
+.kit li p, .sizes figcaption p { color: var(--soft); }
+
+.keys dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 48px; }
+.keys dl > div { display: grid; grid-template-columns: 13rem 1fr; gap: 18px; align-items: center; }
+.keys dt { display: flex; gap: 6px; }
+kbd { font: inherit; min-width: 44px; padding: 7px 12px 8px; text-align: center; color: var(--dark); background: #fff; border-radius: 11px; box-shadow: inset 0 -4px #cbc2f3; }
+.keys dl + p { margin-top: 30px; max-width: 62ch; }
+
+.again { background: var(--sun); color: var(--dark); }
+.again .wide { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.again h2 { margin: 0; color: inherit; }
+.again a { font-size: 1.375rem; text-decoration: none; color: #fff; background: #cf2743; border-radius: 99em; padding: 14px 40px 16px; box-shadow: 0 6px #8f1530; }
+.again a:hover { background: #dd3450; }
+.again :focus-visible { border-radius: 99em; outline-color: var(--dark); }
+
+footer { background: var(--deep); color: var(--soft); font-size: .9375rem; }
+footer .wide { padding-block: 30px; display: flex; flex-wrap: wrap; gap: 10px 32px; justify-content: space-between; }
+footer a { color: #fff; }
+
+@media (max-width: 900px) {
+  .modes ul { grid-template-columns: 1fr 1fr; }
+  .maps ul { grid-template-columns: repeat(6, 1fr); }
+  .maps li.huge, .maps li:nth-child(3), .maps li:nth-child(4) { grid-column: span 3; }
+  .kit .wide, .keys dl { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .sizes figcaption { gap: 10px; }
+  .sizes figcaption p { font-size: .9375rem; line-height: 1.35; }
+  .maps ul { gap: 18px 12px; }
+  .maps li { grid-column: span 3; }
+  .maps li:is(.huge, :last-child) { grid-column: span 6; }
+  .keys dl > div { grid-template-columns: 12.2rem 1fr; gap: 12px; }
+}
+/* A phone held upright: the name and the button get bigger */
+@media (max-aspect-ratio: 1/1) {
+  #top { --u: .125vw; height: 118vw; max-height: 86svh; }
+  #top picture img { object-position: 50% 50%; }
+  h1 { top: calc(var(--u) * 34); }
+  .start { bottom: calc(var(--u) * 80); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } h1 i::before, #play *, #play *::before { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+<div id="top">
+<picture>
+<source media="(pointer: coarse)" srcset="img/top-2k.webp">
+<source media="(min-width: 2300px)" srcset="img/top-4k.webp">
+<img src="img/top-2k.webp" alt="Six Plumpshot players with toy guns in the Star Carnival, the blue one with a crown in the middle" fetchpriority="high">
+</picture>
+<h1 aria-label="Plumpshot"><i style="--k:0;--w:42"></i><i style="--k:1;--w:45"></i><i style="--k:2;--w:69"></i><i style="--k:3;--w:98"></i><i style="--k:4;--w:77"></i><i style="--k:5;--w:51"></i><i style="--k:6;--w:58"></i><i style="--k:7;--w:53"></i><i style="--k:8;--w:34"></i>Plumpshot</h1>
+<div class="start"><a id="play" class="big" href="play/"><em><s style="--k:0"></s><s style="--k:1"></s><s style="--k:2"></s></em><i></i>Play free</a></div>
+</div>
+
+<div class="facts"><div class="wide">
+<p>Free to play, with nothing to install. Works on computers and phones.</p>
+<button id="full" hidden>Play fullscreen</button>
+</div></div>
+
+<section class="sizes"><div class="wide">
+<h2>Your ammo is your body</h2>
+<p class="lead">Every shot makes you a little smaller. Every orb you collect makes you bigger. So you decide all the time: shoot now, or grow first?</p>
+<figure>
+<img src="img/sizes.jpg" width="2240" height="1148" alt="The same blue player with a crown in three sizes: tiny, medium and huge">
+<figcaption>
+<div><h3>Tiny</h3><p>Fast, hard to hit, and small enough for the purple tunnels</p></div>
+<div><h3>Medium</h3><p>Enough shots for a fight and still quick on your feet</p></div>
+<div><h3>Huge</h3><p>Hits hard and has more health, but is easy to hit</p></div>
+</figcaption>
+</figure>
+</div></section>
+
+<section class="modes"><div class="wide">
+<h2>Four ways to play</h2>
+<ul>
+<li style="background:var(--blue)"><h3>Classic</h3><p>Everyone for themselves<br>3 minutes</p></li>
+<li style="background:var(--orange)"><h3>Crumble</h3><p>Teams on breaking ground<br>5 minutes</p></li>
+<li style="background:var(--red)"><h3>1v1</h3><p>You against one<br>First to 5 pops</p></li>
+<li style="background:var(--purple)"><h3>2v2</h3><p>Two against two<br>First to 10 pops</p></li>
+</ul>
+</div></section>
+
+<section class="maps"><div class="wide">
+<h2>Fourteen maps</h2>
+<h3>For Classic and Crumble</h3>
+<ul>
+<li class="huge"><img src="img/map10.jpg" alt="Royal Castle with a moat, a drawbridge and red and blue towers" width="1600" height="900" loading="lazy">Royal Castle</li>
+<li class="huge"><img src="img/map11.jpg" alt="Star Carnival with a circus tent, a Ferris wheel and a roller coaster" width="1600" height="900" loading="lazy">Star Carnival</li>
+<li><img src="img/map6.jpg" alt="Sakura Temple with cherry trees and red gates" width="1600" height="900" loading="lazy">Sakura Temple</li>
+<li><img src="img/map7.jpg" alt="Coral Kingdom on the sea floor with a shipwreck" width="1600" height="900" loading="lazy">Coral Kingdom</li>
+<li><img src="img/map0.jpg" alt="Sky Garden with a purple platform under a white arch" width="1600" height="900" loading="lazy">Sky Garden</li>
+<li><img src="img/map1.jpg" alt="Frosty Lake with an igloo and a rope bridge over ice" width="1600" height="900" loading="lazy">Frosty Lake</li>
+<li><img src="img/map2.jpg" alt="Candy Town with chocolate walls and pink icing" width="1600" height="900" loading="lazy">Candy Town</li>
+</ul>
+<h3>For 1v1 and 2v2</h3>
+<ul>
+<li class="huge"><img src="img/map12.jpg" alt="Jungle Falls with a temple, rope bridges, a tree house and a river" width="1600" height="900" loading="lazy">Jungle Falls</li>
+<li class="huge"><img src="img/map13.jpg" alt="Pirate Cove with two pirate ships, a skull rock and a red cross in the sand" width="1600" height="900" loading="lazy">Pirate Cove</li>
+<li><img src="img/map8.jpg" alt="Crystal Cave with glowing crystals" width="1600" height="900" loading="lazy">Crystal Cave</li>
+<li><img src="img/map9.jpg" alt="Cloud Palace with white columns and gold trim" width="1600" height="900" loading="lazy">Cloud Palace</li>
+<li><img src="img/map3.jpg" alt="Sandy Ruins with stone columns and a wooden ramp" width="1600" height="900" loading="lazy">Sandy Ruins</li>
+<li><img src="img/map4.jpg" alt="Lava Forge with red brick walls" width="1600" height="900" loading="lazy">Lava Forge</li>
+<li><img src="img/map5.jpg" alt="Moon Base with white domes, blue walls and a rocket" width="1600" height="900" loading="lazy">Moon Base</li>
+</ul>
+</div></section>
+
+<section class="kit"><div class="wide">
+<div>
+<h2>Five guns to find</h2>
+<ul>
+<li><img src="img/gun_blaster.webp" alt="" loading="lazy"><div><h3>Blaster</h3><p>Quick, straight shots. You always start with it</p></div></li>
+<li><img src="img/gun_scatter.webp" alt="" loading="lazy"><div><h3>Honker</h3><p>Seven bullets at once, best up close</p></div></li>
+<li><img src="img/gun_longshot.webp" alt="" loading="lazy"><div><h3>Longshot</h3><p>One strong shot that flies very far</p></div></li>
+<li><img src="img/gun_rattler.webp" alt="" loading="lazy"><div><h3>Rattler</h3><p>Five little shots for every pull</p></div></li>
+<li><img src="img/gun_boomer.webp" alt="" loading="lazy"><div><h3>Boomer</h3><p>Throws an egg that explodes</p></div></li>
+</ul>
+</div>
+<div>
+<h2>Six abilities to unlock</h2>
+<ul>
+<li><img src="img/dash.webp" alt="" loading="lazy"><div><h3>Dash</h3><p>Zoom forward in a flash. Yours from the start</p></div></li>
+<li><img src="img/magnet.webp" alt="" loading="lazy"><div><h3>Magnet</h3><p>All orbs nearby fly to you</p></div></li>
+<li><img src="img/bubble.webp" alt="" loading="lazy"><div><h3>Bubble</h3><p>Nothing hurts you for 3 seconds, until you shoot</p></div></li>
+<li><img src="img/slam.webp" alt="" loading="lazy"><div><h3>Slam</h3><p>Hurts everyone close and throws them away</p></div></li>
+<li><img src="img/bounce.webp" alt="" loading="lazy"><div><h3>Bounce</h3><p>Your bullets bounce off walls, up to 5 times</p></div></li>
+<li><img src="img/super.webp" alt="" loading="lazy"><div><h3>Supercharge</h3><p>5 seconds of free shots with double damage</p></div></li>
+</ul>
+</div>
+</div></section>
+
+<section class="keys"><div class="wide">
+<h2>Controls</h2>
+<dl>
+<div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd></div>
+<div><dt><kbd>Mouse</kbd></dt><dd>Aim, left click to shoot, right click to zoom</dd></div>
+<div><dt><kbd>Space</kbd></dt><dd>Jump</dd></div>
+<div><dt><kbd>E</kbd></dt><dd>Use your ability</dd></div>
+<div><dt><kbd>V</kbd></dt><dd>First or third person</dd></div>
+<div><dt><kbd>Esc</kbd></dt><dd>Pause and get your mouse back</dd></div>
+</dl>
+<p>On a phone, hold it sideways and use the buttons on the screen. In the settings you can choose your own keys, and move and resize the phone buttons.</p>
+</div></section>
+
+<section class="again"><div class="wide">
+<h2>Ready to grow?</h2>
+<a id="again" class="big" href="play/">Play free</a>
+</div></section>
+</main>
+
+<footer><div class="wide">
+<p>Plumpshot is a free game against bots. Your coins and settings are saved in this browser.</p>
+<p>Also on <a href="https://plumpshot.itch.io/plumpshot">itch.io</a>. Made with <a href="https://godotengine.org/license">Godot Engine</a> and the <a href="https://fonts.google.com/specimen/Open+Sans/license">Open Sans</a> font.</p>
+</div></footer>
+
+<script>
+const box = document.getElementById("top"), full = document.getElementById("full");
+const touch = matchMedia("(pointer: coarse)").matches;
+const start = event => {
+  if (touch || event.ctrlKey || event.metaKey || event.shiftKey) return; // phones open the game on a page of its own
+  event.preventDefault();
+  scrollTo({ top: 0 });
+  if (box.querySelector("iframe")) return;
+  const frame = document.createElement("iframe");
+  frame.src = "play/";
+  frame.title = "Plumpshot";
+  frame.allow = "autoplay; fullscreen; gamepad";
+  frame.addEventListener("load", () => frame.contentWindow.focus());
+  box.append(frame);
+  for (const part of box.querySelectorAll("h1, .start")) part.style.visibility = "hidden";
+  full.hidden = false;
+};
+document.getElementById("play").addEventListener("click", start);
+document.getElementById("again").addEventListener("click", start);
+full.addEventListener("click", () => {
+  const frame = box.querySelector("iframe");
+  frame.requestFullscreen?.().then(() => frame.contentWindow.focus());
+});
+</script>
+</body>
+</html>
