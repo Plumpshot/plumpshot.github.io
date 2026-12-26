@@ -183,13 +183,53 @@ canvas { display: block; outline: none; user-select: none; -webkit-user-select: 
     volume(name, loud) { if (groups[name]) groups[name].gain.value = loud; },
   };
 }
+// The 4K photo of a map for the menu (scripts/map_art.gd). A helper beside the game unpacks it and makes it exactly as large
+// as this screen needs, so the game never stops for it.
+{
+  let helper = null, turn = 0;
+  const waiting = new Map();
+  const work = () => onmessage = async ({ data: [id, address, wide] }) => {
+    try {
+      const full = await createImageBitmap(await (await fetch(address)).blob());
+      const w = Math.min(full.width, wide), h = Math.round(full.height * w / full.width);
+      const pen = new OffscreenCanvas(w, h).getContext("2d", { willReadFrequently: true });
+      pen.imageSmoothingQuality = "high";
+      pen.drawImage(full, 0, 0, w, h);
+      const dots = pen.getImageData(0, 0, w, h).data.buffer;
+      postMessage([id, dots, w, h], [dots]);
+    } catch { postMessage([id, null, 0, 0]); }
+  };
+  window.mapPhoto = (name, wide, done) => {
+    try {
+      if (!helper) {
+        helper = new Worker(URL.createObjectURL(new Blob([`(${work})()`], { type: "text/javascript" })));
+        helper.onmessage = ({ data: [id, dots, w, h] }) => { waiting.get(id)?.(dots, w, h); waiting.delete(id); };
+      }
+      waiting.set(++turn, done);
+      helper.postMessage([turn, new URL(name, location.href).href, wide]);
+    } catch { done(null, 0, 0); }
+  };
+}
+// "webgl" and not "webgl2", or the code below would take this one for the picture of the game.
+// Small graphics chips (most cheap laptops): the game starts with a slightly smaller picture there, so it runs smoothly at once
+window.weakChip = () => {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl"), info = gl.getExtension("WEBGL_debug_renderer_info");
+    const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /U?HD Graphics|SwiftShader|Basic Render|llvmpipe|Mali-[GT]?[3-6]\d\b|Adreno \(TM\) [2-5]/i.test(name);
+  } catch { return false; }
+};
 // The camera cut-out of a phone, as a part of the screen width. The game keeps its buttons away from it.
 window.notch = () => { const s = getComputedStyle(document.getElementById("safe")); return Math.max(parseFloat(s.paddingLeft) || 0, parseFloat(s.paddingRight) || 0) / Math.max(1, innerWidth); };
 // Weak computers cannot fill a big screen 60 times a second. The game draws a smaller picture and the browser stretches it.
 {
   const real = Object.getOwnPropertyDescriptor(window, "devicePixelRatio").get;
   window.pictureHeight = 720;
-  Object.defineProperty(window, "devicePixelRatio", { configurable: true, get: () => Math.min(real.call(window), window.pictureHeight / Math.max(1, Math.min(innerWidth, innerHeight))) });
+  Object.defineProperty(window, "devicePixelRatio", { configurable: true, get: () => { // "Graphics: 4K" may be finer than the screen: that smooths every edge
+    const wish = window.pictureHeight / Math.max(1, Math.min(innerWidth, innerHeight));
+    return window.finerThanScreen ? wish : Math.min(real.call(window), wish);
+  } });
 }
 // Once per picture the engine asks the graphics chip "is this switched on?" (getParameter) and stood still until the chip
 // had finished everything: a quarter of the whole time. isEnabled knows the same answer without waiting.
@@ -256,7 +296,7 @@ window.notch = () => { const s = getComputedStyle(document.getElementById("safe"
 </script>
 <script src="index.js"></script>
 <script>
-const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":13743548,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":18449620,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 config.args = ["--audio-driver", "Dummy", ...(config.args ?? [])]; // pageSound plays the sounds
 const cover = document.getElementById("cover"), note = document.getElementById("note");
 const fail = text => { note.textContent = text; cover.className = "bad"; };

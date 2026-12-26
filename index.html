@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plumpshot – Play Free Online | Cartoon Arena Shooter</title>
-<meta name="description" content="Play Plumpshot free in your browser, on a computer or a phone. Every shot makes you smaller, every orb makes you bigger. 14 maps, 5 guns, 6 abilities, no download.">
+<meta name="description" content="Play Plumpshot free in your browser, on a computer or a phone. Every shot makes you smaller, every orb makes you bigger. 17 maps, 12 guns, 7 ways to play, no download.">
 <link rel="canonical" href="https://plumpshot.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Plumpshot">
@@ -87,7 +87,9 @@ h1 i::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: calc
 .sizes figcaption p { max-width: 27ch; margin: .3em auto 0; }
 
 .modes { background: var(--dusk); }
-.modes ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.modes ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+.modes li { grid-column: span 3; }
+.modes li:nth-child(n+5) { grid-column: span 4; }
 .modes li { color: #fff; border-radius: 20px; padding: 22px 16px 26px; text-align: center; box-shadow: inset 0 -8px #0003; }
 .modes h3 { font-size: 1.75rem; margin-bottom: .2em; }
 
@@ -96,12 +98,15 @@ h1 i::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: calc
 .maps .wide > h3 { font-size: 1.375rem; margin-bottom: .75em; }
 .maps li { grid-column: span 2; }
 .maps li.huge { grid-column: span 5; }
+.maps ul.three { grid-template-columns: repeat(12, 1fr); }
+.maps .three li { grid-column: span 4; }
+.maps .three li.huge { grid-column: span 6; }
 .maps img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; margin-bottom: .5em; }
 .maps .huge { font-size: 1.25rem; }
 
 .kit { background: var(--deep); }
-.kit .wide { display: grid; grid-template-columns: 5fr 6fr; gap: 48px clamp(32px, 6vw, 88px); }
-.kit ul { list-style: none; padding: 0; display: grid; gap: 14px; }
+.kit .wide { display: grid; gap: 56px; }
+.kit ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 20px 32px; }
 .kit li { display: grid; grid-template-columns: 76px 1fr; gap: 18px; align-items: center; }
 .kit li img { width: 76px; height: 76px; }
 .kit li p, .sizes figcaption p { color: var(--soft); }
@@ -124,17 +129,19 @@ footer .wide { padding-block: 30px; display: flex; flex-wrap: wrap; gap: 10px 32
 footer a { color: #fff; }
 
 @media (max-width: 900px) {
-  .modes ul { grid-template-columns: 1fr 1fr; }
-  .maps ul { grid-template-columns: repeat(6, 1fr); }
-  .maps li.huge, .maps li:nth-child(3), .maps li:nth-child(4) { grid-column: span 3; }
-  .kit .wide, .keys dl { grid-template-columns: 1fr; }
+  .modes li:nth-child(n) { grid-column: span 6; }
+  .modes li:last-child { grid-column: 1 / -1; }
+  .maps ul, .maps ul.three { grid-template-columns: repeat(6, 1fr); }
+  .maps li, .maps .three li { grid-column: span 2; }
+  .maps li.huge, .maps .three li.huge, .maps ul:not(.three) li:nth-child(5), .maps ul:not(.three) li:nth-child(6) { grid-column: span 3; }
+  .keys dl { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .sizes figcaption { gap: 10px; }
   .sizes figcaption p { font-size: .9375rem; line-height: 1.35; }
   .maps ul { gap: 18px 12px; }
-  .maps li { grid-column: span 3; }
-  .maps li:is(.huge, :last-child) { grid-column: span 6; }
+  .maps li, .maps .three li { grid-column: span 3; }
+  .maps li.huge, .maps .three li.huge, .maps ul:not(.three) li:last-child { grid-column: 1 / -1; }
   .keys dl > div { grid-template-columns: 12.2rem 1fr; gap: 12px; }
 }
 /* A phone held upright: the name and the button get bigger */
@@ -178,19 +185,24 @@ footer a { color: #fff; }
 </div></section>
 
 <section class="modes"><div class="wide">
-<h2>Four ways to play</h2>
+<h2>Seven ways to play</h2>
 <ul>
 <li style="background:var(--blue)"><h3>Classic</h3><p>Everyone for themselves<br>3 minutes</p></li>
 <li style="background:var(--orange)"><h3>Crumble</h3><p>Teams on breaking ground<br>5 minutes</p></li>
 <li style="background:var(--red)"><h3>1v1</h3><p>You against one<br>First to 5 pops</p></li>
 <li style="background:var(--purple)"><h3>2v2</h3><p>Two against two<br>First to 10 pops</p></li>
+<li style="background:#0f7d70"><h3>Gun Race</h3><p>A new gun for every pop<br>First to win with all 12</p></li>
+<li style="background:#9c6200"><h3>Crown Keeper</h3><p>Hold the golden crown<br>First to 60 points</p></li>
+<li style="background:#3f7a16"><h3>Giant Hunt</h3><p>Pop the giant and be the giant<br>4 minutes</p></li>
 </ul>
 </div></section>
 
 <section class="maps"><div class="wide">
-<h2>Fourteen maps</h2>
-<h3>For Classic and Crumble</h3>
+<h2>Seventeen maps</h2>
+<h3>Big maps</h3>
 <ul>
+<li class="huge"><img src="img/map14.jpg" alt="Midnight Square in the snow with a rocket, a giant blimp and fireworks" width="1600" height="900" loading="lazy">Midnight Square</li>
+<li class="huge"><img src="img/map15.jpg" alt="Toy Room with block towers, a toy railway and a giant teddy bear" width="1600" height="900" loading="lazy">Toy Room</li>
 <li class="huge"><img src="img/map10.jpg" alt="Royal Castle with a moat, a drawbridge and red and blue towers" width="1600" height="900" loading="lazy">Royal Castle</li>
 <li class="huge"><img src="img/map11.jpg" alt="Star Carnival with a circus tent, a Ferris wheel and a roller coaster" width="1600" height="900" loading="lazy">Star Carnival</li>
 <li><img src="img/map6.jpg" alt="Sakura Temple with cherry trees and red gates" width="1600" height="900" loading="lazy">Sakura Temple</li>
@@ -200,9 +212,10 @@ footer a { color: #fff; }
 <li><img src="img/map2.jpg" alt="Candy Town with chocolate walls and pink icing" width="1600" height="900" loading="lazy">Candy Town</li>
 </ul>
 <h3>For 1v1 and 2v2</h3>
-<ul>
+<ul class="three">
+<li class="huge"><img src="img/map16.jpg" alt="Spooky Manor with a haunted castle, hedges, pumpkins and ghosts" width="1600" height="900" loading="lazy">Spooky Manor</li>
 <li class="huge"><img src="img/map12.jpg" alt="Jungle Falls with a temple, rope bridges, a tree house and a river" width="1600" height="900" loading="lazy">Jungle Falls</li>
-<li class="huge"><img src="img/map13.jpg" alt="Pirate Cove with two pirate ships, a skull rock and a red cross in the sand" width="1600" height="900" loading="lazy">Pirate Cove</li>
+<li><img src="img/map13.jpg" alt="Pirate Cove with two pirate ships, a skull rock and a red cross in the sand" width="1600" height="900" loading="lazy">Pirate Cove</li>
 <li><img src="img/map8.jpg" alt="Crystal Cave with glowing crystals" width="1600" height="900" loading="lazy">Crystal Cave</li>
 <li><img src="img/map9.jpg" alt="Cloud Palace with white columns and gold trim" width="1600" height="900" loading="lazy">Cloud Palace</li>
 <li><img src="img/map3.jpg" alt="Sandy Ruins with stone columns and a wooden ramp" width="1600" height="900" loading="lazy">Sandy Ruins</li>
@@ -213,23 +226,33 @@ footer a { color: #fff; }
 
 <section class="kit"><div class="wide">
 <div>
-<h2>Five guns to find</h2>
+<h2>Twelve guns to find</h2>
 <ul>
-<li><img src="img/gun_blaster.webp" alt="" loading="lazy"><div><h3>Blaster</h3><p>Quick, straight shots. You always start with it</p></div></li>
+<li><img src="img/gun_blaster.webp" alt="" loading="lazy"><div><h3>Blaster</h3><p>Quick, straight shots. Yours from the start</p></div></li>
 <li><img src="img/gun_scatter.webp" alt="" loading="lazy"><div><h3>Honker</h3><p>Seven bullets at once, best up close</p></div></li>
 <li><img src="img/gun_longshot.webp" alt="" loading="lazy"><div><h3>Longshot</h3><p>One strong shot that flies very far</p></div></li>
 <li><img src="img/gun_rattler.webp" alt="" loading="lazy"><div><h3>Rattler</h3><p>Five little shots for every pull</p></div></li>
 <li><img src="img/gun_boomer.webp" alt="" loading="lazy"><div><h3>Boomer</h3><p>Throws an egg that explodes</p></div></li>
+<li><img src="img/gun_fizzer.webp" alt="" loading="lazy"><div><h3>Fizzer</h3><p>Sprays a stream of soda drops</p></div></li>
+<li><img src="img/gun_spinner.webp" alt="" loading="lazy"><div><h3>Spinner</h3><p>Discs that bounce off three walls</p></div></li>
+<li><img src="img/gun_zapper.webp" alt="" loading="lazy"><div><h3>Zapper</h3><p>Lightning that jumps to a second enemy</p></div></li>
+<li><img src="img/gun_froster.webp" alt="" loading="lazy"><div><h3>Froster</h3><p>Snowballs that make enemies slow</p></div></li>
+<li><img src="img/gun_buzzer.webp" alt="" loading="lazy"><div><h3>Buzzer</h3><p>Three bees that fly after your enemy</p></div></li>
+<li><img src="img/gun_bow.webp" alt="" loading="lazy"><div><h3>Star Bow</h3><p>Hold to charge, let go to shoot</p></div></li>
+<li><img src="img/gun_dynamite.webp" alt="" loading="lazy"><div><h3>Dynamite</h3><p>Goes boom after three seconds and hurts all near it</p></div></li>
 </ul>
 </div>
 <div>
-<h2>Six abilities to unlock</h2>
+<h2>Nine abilities to unlock</h2>
 <ul>
 <li><img src="img/dash.webp" alt="" loading="lazy"><div><h3>Dash</h3><p>Zoom forward in a flash. Yours from the start</p></div></li>
 <li><img src="img/magnet.webp" alt="" loading="lazy"><div><h3>Magnet</h3><p>All orbs nearby fly to you</p></div></li>
 <li><img src="img/bubble.webp" alt="" loading="lazy"><div><h3>Bubble</h3><p>Nothing hurts you for 3 seconds, until you shoot</p></div></li>
 <li><img src="img/slam.webp" alt="" loading="lazy"><div><h3>Slam</h3><p>Hurts everyone close and throws them away</p></div></li>
 <li><img src="img/bounce.webp" alt="" loading="lazy"><div><h3>Bounce</h3><p>Your bullets bounce off walls, up to 5 times</p></div></li>
+<li><img src="img/fire.webp" alt="" loading="lazy"><div><h3>Fire Shots</h3><p>Your next 5 shots burn for 3 seconds</p></div></li>
+<li><img src="img/frost.webp" alt="" loading="lazy"><div><h3>Frost Shots</h3><p>Your next 5 shots make enemies cold and slow</p></div></li>
+<li><img src="img/ghost.webp" alt="" loading="lazy"><div><h3>Ghost</h3><p>Nobody can see you for 5 seconds, until you shoot</p></div></li>
 <li><img src="img/super.webp" alt="" loading="lazy"><div><h3>Supercharge</h3><p>5 seconds of free shots with double damage</p></div></li>
 </ul>
 </div>
