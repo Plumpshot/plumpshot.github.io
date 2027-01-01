@@ -283,20 +283,48 @@ window.notch = () => { const s = getComputedStyle(document.getElementById("safe"
 }
 </script>
 <script>
-// The engine file comes packed and is unpacked while it loads
+// The engine file comes packed and large data packs are split so every file stays under 25 MB
 {
   const load = window.fetch;
+  const pckParts = ["index.pck.0","index.pck.1"];
+  const pckBytes = 30468036;
   window.fetch = async (file, options) => {
-    if (!/index\.wasm$/.test(file?.url ?? file)) return load(file, options);
-    const packed = await load("index.wasm.bin", options);
-    if (!packed.ok) return packed;
-    return new Response(packed.body.pipeThrough(new DecompressionStream("gzip")), { headers: { "Content-Type": "application/wasm" } });
+    const raw = typeof file === "string" ? file : (file?.url ?? String(file));
+    const path = raw.split("?")[0].split("#")[0];
+    if (/index\.wasm$/.test(path)) {
+      const packed = await load("index.wasm.bin", options);
+      if (!packed.ok) return packed;
+      return new Response(packed.body.pipeThrough(new DecompressionStream("gzip")), { headers: { "Content-Type": "application/wasm" } });
+    }
+    if (pckParts.length && /index\.pck$/.test(path)) {
+      const headers = { "Content-Type": "application/octet-stream", "Content-Length": String(pckBytes) };
+      if (options?.method?.toUpperCase() === "HEAD") return new Response(null, { status: 200, headers });
+      const stream = new ReadableStream({
+        async start(controller) {
+          try {
+            for (const part of pckParts) {
+              const res = await load(part, options);
+              if (!res.ok) { controller.error(new Error("Failed to load " + part + ": " + res.status)); return; }
+              const reader = res.body.getReader();
+              while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                controller.enqueue(value);
+              }
+            }
+            controller.close();
+          } catch (err) { controller.error(err); }
+        }
+      });
+      return new Response(stream, { status: 200, headers });
+    }
+    return load(file, options);
   };
 }
 </script>
 <script src="index.js"></script>
 <script>
-const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":18449620,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":30468036,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 config.args = ["--audio-driver", "Dummy", ...(config.args ?? [])]; // pageSound plays the sounds
 const cover = document.getElementById("cover"), note = document.getElementById("note");
 const fail = text => { note.textContent = text; cover.className = "bad"; };
